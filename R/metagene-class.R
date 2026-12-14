@@ -328,9 +328,16 @@ nindividuals.metagene <- function(x, exclude.founders = FALSE, ...) {
 # the actual founder positions, which may have changed during subsetting.
 metagene_row_coordinates <- function(x) {
   offspring <- which(x$gen != 0)
-  if (!length(offspring)) return(matrix(NA_real_, nrow(x$Data), 2L))
+  if (!length(offspring)) {
+    return(matrix(NA_real_, nrow(x$Data), 2L,
+                  dimnames = list(NULL, c("irow", "icol"))))
+  }
 
   points <- coordinates(x)
+  if (nrow(points) != length(offspring)) {
+    stop("The metagene object holds ", nrow(points), " positions for ",
+         length(offspring), " non-founders.", call. = FALSE)
+  }
   coord <- matrix(NA_real_, nrow(x$Data), ncol(points),
                   dimnames = list(NULL, colnames(points)))
   coord[offspring, ] <- points

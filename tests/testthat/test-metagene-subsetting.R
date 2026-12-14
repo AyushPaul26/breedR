@@ -27,3 +27,23 @@ test_that("spatial coordinates follow reordered records with an intervening foun
   expect_equal(unname(as.matrix(converted[c(1, 3), 1:2])), unname(coords))
   expect_equal(unname(as.matrix(as.data.frame(reordered)[, 1:2])), unname(coords))
 })
+
+test_that("mismatched spatial position counts fail without recycling", {
+  data("m1", package = "breedR", envir = environment())
+  founders <- which(m1$gen == 0)[1:3]
+  offspring <- which(m1$gen != 0)[1:10]
+  selected <- m1[c(founders, offspring), ]
+  selected$spatial$spatial.points <- selected$spatial$spatial.points[1:5]
+
+  expect_error(as.data.frame(selected, exclude.founders = FALSE),
+               "5 positions for 10 non-founders", fixed = TRUE)
+})
+
+test_that("conversion of a founder-only subset retains spatial column names", {
+  data("m1", package = "breedR", envir = environment())
+  selected <- m1[which(m1$gen == 0)[1:3], ]
+  converted <- as.data.frame(selected, exclude.founders = FALSE)
+
+  expect_identical(names(converted)[1:2], colnames(sp::coordinates(m1)))
+  expect_true(all(is.na(converted[, 1:2])))
+})
