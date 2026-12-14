@@ -1,3 +1,15 @@
+* The Overview vignette now compares the predicted permanent environmental
+competition effect of each tree with its simulated value. It plotted the
+predicted effect received from the neighbours against the tree's own simulated
+effect: the correlation in its example is 0.34, where the plot showed 0.16. The
+remark after the plot now reports the variance of the effect, estimated far
+below the simulated one, which is why the predictions lie almost at zero (#166)
+
+* `?remlf90` and the Overview vignette now give references for the competition
+model: Cappa and Cantet (2008), whose intensities of competition are the
+weights breedR uses with `competition_decay = 1` on a square spacing, and Muir
+(2005) (#164)
+
 * `ranef()` now names the levels of the permanent environmental competition
 effect (`pec`) by individual, like the genetic effects of the same fit, and
 gives no names to the levels of the spatial effect (cells of the grid, knots of
