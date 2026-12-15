@@ -1,3 +1,18 @@
+* New function `neighbour_residuals()` pairs the residual of each tree of a
+fitted model with the weighted mean of the residuals of its neighbours in the
+eight directions, weighted by distance as in the competition model, and gives
+their correlation; `plot()` shows the pairs. For a model without effects that
+neighbouring trees share, a negative correlation is a sign of competition and a
+positive one of short-range spatial dependence left in the residuals, and the
+correlation comes with a test that allows for each tree being a neighbour of
+its neighbours. With a spatial or a competition component in the model the
+correlation can be far from zero even when the model is right and there is no
+competition: the result names those effects, the test is then not shown, and
+`?neighbour_residuals` says what the correlation can and cannot tell. The
+function works on a model fitted without a competition component, takes the
+coordinates in `coord` when the fit has none, and leaves records with a missing
+response out of the means (#150)
+
 * The Heritability vignette has a new section on confidence intervals. It says
 which value the estimate plus or minus 1.96 standard errors is built around
 (the Estimate, not the Sample Mean), shows how to have the backend write its
